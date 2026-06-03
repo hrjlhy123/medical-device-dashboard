@@ -86,11 +86,6 @@ export function createDashboardController({
         description: `${state.devices.length} device records are available locally.`,
         source: "repository",
       });
-      addToast({
-        title: "Inventory ready",
-        message: `${state.devices.length} device records loaded from local storage.`,
-        tone: "success",
-      });
     } catch (error) {
       state.loadError =
         error instanceof Error

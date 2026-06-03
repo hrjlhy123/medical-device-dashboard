@@ -1,4 +1,4 @@
-import { getAssetPath } from "../utils/assetPath.js";
+import deviceCardCss from "./DeviceCard.css?raw";
 
 export class DeviceCard extends HTMLElement {
   constructor() {
@@ -48,7 +48,7 @@ export class DeviceCard extends HTMLElement {
     }
 
     this.shadowRoot.innerHTML = /* html */ `
-      <link rel="stylesheet" href="${getAssetPath("src/components/DeviceCard.css")}">
+      <style>${deviceCardCss}</style>
 
       <article class="card">
         <div class="card-header">
@@ -56,6 +56,10 @@ export class DeviceCard extends HTMLElement {
           <span class="status"></span>
         </div>
         <p class="category"></p>
+        <div class="asset-strip">
+          <span class="asset-code"></span>
+          <span>Clinical Ops</span>
+        </div>
         <div class="device-meta">
           <p><strong>Location:</strong> <span class="device-location"></span></p>
           <p><strong>Last inspected:</strong> <span class="device-inspection"></span></p>
@@ -78,6 +82,8 @@ export class DeviceCard extends HTMLElement {
     statusElement.textContent = this._device.status;
     statusElement.className = `status ${this._device.status.replace(" ", "-")}`;
     this.shadowRoot.querySelector(".category").textContent = this._device.category;
+    this.shadowRoot.querySelector(".asset-code").textContent =
+      `MD-${String(this._device.id).padStart(4, "0")}`;
     this.shadowRoot.querySelector(".device-location").textContent =
       this._device.location;
     this.shadowRoot.querySelector(".device-inspection").textContent =

@@ -1,4 +1,4 @@
-import { getAssetPath } from "../utils/assetPath.js";
+import deviceFilterCss from "./DeviceFilter.css?raw";
 
 export class DeviceFilter extends HTMLElement {
   constructor() {
@@ -68,7 +68,7 @@ export class DeviceFilter extends HTMLElement {
 
   render() {
     this.shadowRoot.innerHTML = /* html */ `
-      <link rel="stylesheet" href="${getAssetPath("src/components/DeviceFilter.css")}">
+      <style>${deviceFilterCss}</style>
       <div class="toolbar">
         <div class="filter-field">
           <label for="device-search">Search Devices</label>

@@ -1,26 +1,4 @@
-import { getAssetPath } from "../utils/assetPath.js";
-
-let deviceDetailStyleSheetPromise = null;
-
-function loadDeviceDetailStyleSheet() {
-  if (!deviceDetailStyleSheetPromise) {
-    deviceDetailStyleSheetPromise = fetch(getAssetPath("src/components/DeviceDetail.css"))
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("Failed to load DeviceDetail.css");
-        }
-
-        return response.text();
-      })
-      .then((cssText) => {
-        const sheet = new CSSStyleSheet();
-        sheet.replaceSync(cssText);
-        return sheet;
-      });
-  }
-
-  return deviceDetailStyleSheetPromise;
-}
+import deviceDetailCss from "./DeviceDetail.css?raw";
 
 export class DeviceDetail extends HTMLElement {
   constructor() {
@@ -28,17 +6,6 @@ export class DeviceDetail extends HTMLElement {
     this.attachShadow({ mode: "open" });
     this._device = null;
     this._mode = null;
-
-    this.prepareStyles();
-  }
-
-  async prepareStyles() {
-    const sheet = await loadDeviceDetailStyleSheet();
-
-    this.shadowRoot.adoptedStyleSheets = [sheet];
-    this._stylesReady = true;
-
-    this.render();
   }
 
   set device(device) {
@@ -51,10 +18,6 @@ export class DeviceDetail extends HTMLElement {
   }
 
   render() {
-    if (!this._stylesReady) {
-      return;
-    }
-
     if (!this._device) {
       this.renderEmptyState();
       return;
@@ -77,6 +40,7 @@ export class DeviceDetail extends HTMLElement {
     }
 
     this.shadowRoot.innerHTML = /* html */ `
+      <style>${deviceDetailCss}</style>
       <h2>Device Details</h2>
       <p>Select a device to view inspection and location details.</p>
     `;
@@ -85,6 +49,7 @@ export class DeviceDetail extends HTMLElement {
 
   renderDetailShell() {
     this.shadowRoot.innerHTML = /* html */ `
+      <style>${deviceDetailCss}</style>
       <h2></h2>
       <span class="status"></span>
       <div class="detail-section">

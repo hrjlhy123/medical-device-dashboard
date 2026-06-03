@@ -1,6 +1,6 @@
 import { architectureModes } from "../architectures/architectureRegistry.js";
 import { dashboardEvents } from "../events/dashboardEvents.js";
-import { getAssetPath } from "../utils/assetPath.js";
+import architectureSwitcherCss from "./ArchitectureSwitcher.css?raw";
 
 export class ArchitectureSwitcher extends HTMLElement {
   constructor() {
@@ -45,7 +45,7 @@ export class ArchitectureSwitcher extends HTMLElement {
 
   render() {
     this.shadowRoot.innerHTML = /* html */ `
-      <link rel="stylesheet" href="${getAssetPath("src/components/ArchitectureSwitcher.css")}">
+      <style>${architectureSwitcherCss}</style>
       <section class="switcher" aria-label="Architecture switcher">
         ${architectureModes
           .map(

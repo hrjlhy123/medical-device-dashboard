@@ -1,4 +1,4 @@
-import { getAssetPath } from "../utils/assetPath.js";
+import deviceListCss from "./DeviceList.css?raw";
 
 export class DeviceList extends HTMLElement {
   constructor() {
@@ -104,7 +104,7 @@ export class DeviceList extends HTMLElement {
     }
 
     this.shadowRoot.innerHTML = /* html */ `
-      <link rel="stylesheet" href="${getAssetPath("src/components/DeviceList.css")}">
+      <style>${deviceListCss}</style>
       <div class="device-grid"></div>
     `;
 

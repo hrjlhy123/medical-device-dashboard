@@ -1,4 +1,4 @@
-import { getAssetPath } from "../utils/assetPath.js";
+import toastStackCss from "./ToastStack.css?raw";
 
 export class ToastStack extends HTMLElement {
   constructor() {
@@ -41,7 +41,7 @@ export class ToastStack extends HTMLElement {
 
   render() {
     this.shadowRoot.innerHTML = /* html */ `
-      <link rel="stylesheet" href="${getAssetPath("src/components/ToastStack.css")}">
+      <style>${toastStackCss}</style>
       <div class="toast-stack" aria-live="polite"></div>
     `;
 

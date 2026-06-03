@@ -1,6 +1,6 @@
 import { formatTime } from "../utils/formatDateTime.js";
 
-import { getAssetPath } from "../utils/assetPath.js";
+import connectionStatusCss from "./ConnectionStatus.css?raw";
 
 export class ConnectionStatus extends HTMLElement {
   constructor() {
@@ -27,7 +27,7 @@ export class ConnectionStatus extends HTMLElement {
 
   render() {
     this.shadowRoot.innerHTML = /* html */ `
-      <link rel="stylesheet" href="${getAssetPath("src/components/ConnectionStatus.css")}">
+      <style>${connectionStatusCss}</style>
       <section class="connection">
         <span class="dot" aria-hidden="true"></span>
         <div>

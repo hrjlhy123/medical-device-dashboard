@@ -1,4 +1,4 @@
-import { getAssetPath } from "../utils/assetPath.js";
+import inspectionQueueCss from "./InspectionQueue.css?raw";
 
 export class InspectionQueue extends HTMLElement {
   constructor() {
@@ -18,7 +18,7 @@ export class InspectionQueue extends HTMLElement {
 
   render() {
     this.shadowRoot.innerHTML = /* html */ `
-      <link rel="stylesheet" href="${getAssetPath("src/components/InspectionQueue.css")}">
+      <style>${inspectionQueueCss}</style>
       <section class="queue" aria-label="Inspection queue">
         <div class="panel-header">
           <div>

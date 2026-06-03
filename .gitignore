@@ -21,6 +21,8 @@
 .DS_Store
 *.pem
 .codemap/
+screenshots/
+.vite-*.log
 
 # debug
 npm-debug.log*
