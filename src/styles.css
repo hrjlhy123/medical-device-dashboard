@@ -1,0 +1,109 @@
+:root {
+  --color-bg: #f4f7fb;
+  --color-surface: #ffffff;
+  --color-primary: #1d7f8c;
+  --color-primary-soft: #dbeafe;
+  --color-text: #172033;
+  --color-detail: #5c677d;
+  --color-detail2: #334155;
+  --color-muted: #64748b;
+  --color-border: #dbe3ef;
+  --color-border2: #d9e2ec;
+  --color-error: #b42318;
+  --status-available: #147a45;
+  --status-available-bg: #e7f8ef;
+  --status-in-use: #1d5fbf;
+  --status-in-use-bg: #1d5fbf;
+  --status-in-use-soft-bg: #e8f1ff;
+  --status-maintenance: #a35a00;
+  --status-maintenance-bg: #fff1df;
+  --button-delete-hover: #8f1d14;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-card: 0 12px 30px rgba(20, 35, 60, 0.08);
+  --font-main: Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-main);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.app {
+  width: min(1440px, calc(100% - 72px));
+  margin: 0 auto;
+  padding: 36px 0;
+}
+
+.app-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(520px, 0.62fr);
+  gap: 24px;
+  align-items: start;
+}
+
+#dashboard-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(360px, 0.85fr);
+  gap: 24px;
+  align-items: start;
+}
+
+dashboard-hero,
+device-filter,
+device-form,
+device-list,
+device-detail,
+connection-status,
+activity-feed,
+operations-overview,
+inspection-queue,
+toast-stack {
+  display: block;
+}
+
+.side-panel {
+  display: grid;
+  gap: 24px;
+}
+
+.loading-state,
+.error-state {
+  background: var(--color-surface);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-card);
+  font-weight: 700;
+}
+
+.loading-state {
+  color: var(--status-in-use-bg);
+}
+
+.error-state {
+  color: var(--color-error);
+}
+
+@media (max-width: 900px) {
+  .app-header {
+    grid-template-columns: 1fr;
+  }
+
+  #dashboard-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .app {
+    width: min(100% - 28px, 1440px);
+    padding: 24px 0;
+  }
+}

@@ -1,0 +1,86 @@
+:host {
+    --device-buttom-hover: #176b75;
+}
+
+.form-panel {
+  display: block;
+  background: var(--color-surface);
+  border-radius: 18px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-card);
+}
+
+.form-panel h2 {
+  margin-top: 0;
+  margin-bottom: 18px;
+}
+
+.device-form {
+  display: grid;
+  grid-template-columns:
+    minmax(150px, 1.1fr)
+    minmax(140px, 1fr)
+    minmax(112px, 0.72fr)
+    minmax(140px, 0.9fr)
+    minmax(150px, 1fr)
+    minmax(136px, 0.8fr);
+  gap: 14px;
+  align-items: end;
+}
+
+.device-form input,
+.device-form select {
+  border: 1px solid var(--color-border2);
+  border-radius: 12px;
+  padding: 11px 12px;
+  font-size: 14px;
+  background: var(--color-surface);
+}
+
+.device-form button {
+  border: none;
+  border-radius: 12px;
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--color-primary);
+  color: var(--color-surface);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.device-form button:hover {
+  background: var(--device-buttom-hover);
+}
+
+.form-error {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--color-error);
+  font-weight: 700;
+}
+
+@media (max-width: 1180px) {
+  .device-form {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .device-form button {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 620px) {
+  .form-panel {
+    padding: 18px;
+  }
+
+  .device-form {
+    grid-template-columns: 1fr;
+  }
+
+  .device-form button {
+    grid-column: auto;
+  }
+}

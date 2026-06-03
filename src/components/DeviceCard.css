@@ -1,0 +1,105 @@
+:host {
+  display: block;
+  cursor: pointer;
+  outline: none;
+}
+
+.card {
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition:
+    transform 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+:host(:hover) .card,
+:host(:focus-visible) .card {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(20, 35, 60, 0.12);
+}
+
+:host(.selected) .card {
+  border-color: var(--color-primary);
+}
+
+:host(.focus) .card {
+  outline: 3px solid rgba(29, 127, 140, 0.35);
+  outline-offset: 3px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: start;
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.category,
+.device-meta {
+  color: var(--color-muted);
+}
+
+.category {
+  margin: 8px 0 20px;
+}
+
+.device-meta p {
+  margin: 8px 0 0;
+}
+
+.inspection-badge {
+  display: inline-flex;
+  border-radius: 999px;
+  padding: 3px 8px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.inspection-badge.healthy {
+  color: #147a45;
+  background: #e7f8ef;
+}
+
+.inspection-badge.warning {
+  color: #a35a00;
+  background: #fff1df;
+}
+
+.inspection-badge.critical {
+  color: var(--color-error);
+  background: #fee4e2;
+}
+
+.status {
+  /* display: inline-flex; */
+  white-space: nowrap;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.status.Available {
+  color: var(--status-available);
+  background: var(--status-available-bg);
+}
+
+.status.In-Use {
+  color: var(--status-in-use);
+  background: var(--status-in-use-soft-bg);
+}
+
+.status.Maintenance {
+  color: var(--status-maintenance);
+  background: var(--status-maintenance-bg);
+}

@@ -1,0 +1,119 @@
+:host {
+  display: block;
+  background: var(--color-surface);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+}
+
+:host(.empty-detail) {
+  color: var(--color-detail);
+}
+
+h2 {
+  margin-top: 0;
+  margin-bottom: 14px;
+}
+
+.detail-section {
+  margin-top: 18px;
+}
+
+.detail-section p {
+  color: var(--color-detail2);
+}
+
+.detail-note {
+  margin-top: 18px;
+  color: var(--color-detail);
+  line-height: 1.6;
+}
+
+.empty-detail {
+  color: var(--color-detail);
+}
+
+.detail-actions {
+  margin-top: 22px;
+  display: grid;
+  gap: 14px;
+}
+
+.detail-actions label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: var(--color-detail2);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.detail-actions select {
+  border: 1px solid var(--color-border2);
+  border-radius: 12px;
+  padding: 11px 12px;
+  font-size: 14px;
+  background: var(--color-surface);
+}
+
+.delete-button {
+  border: none;
+  border-radius: 12px;
+  padding: 12px 16px;
+  background: var(--color-error);
+  color: var(--color-surface);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.delete-button:hover {
+  background: var(--button-delete-hover);
+}
+
+.status {
+  display: inline-flex;
+  white-space: nowrap;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.status.Available {
+  color: var(--status-available);
+  background: var(--status-available-bg);
+}
+
+.status.In-Use {
+  color: var(--status-in-use);
+  background: var(--status-in-use-soft-bg);
+}
+
+.inspection-badge {
+  display: inline-flex;
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.inspection-badge.healthy {
+  color: #147a45;
+  background: #e7f8ef;
+}
+
+.inspection-badge.warning {
+  color: #a35a00;
+  background: #fff1df;
+}
+
+.inspection-badge.critical {
+  color: var(--color-error);
+  background: #fee4e2;
+}
+
+.status.Maintenance {
+  color: var(--status-maintenance);
+  background: var(--status-maintenance-bg);
+}

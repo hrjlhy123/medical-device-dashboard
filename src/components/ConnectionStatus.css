@@ -1,0 +1,51 @@
+:host {
+  display: block;
+}
+
+.connection {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 8px 18px rgba(20, 35, 60, 0.05);
+  padding: 12px 14px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--color-muted);
+}
+
+.connection.online .dot {
+  background: #147a45;
+}
+
+.connection.connecting .dot {
+  background: #a35a00;
+}
+
+.connection div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.connection strong {
+  color: var(--color-text);
+}
+
+.connection span,
+.connection time {
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.connection time {
+  margin-left: auto;
+  white-space: nowrap;
+}

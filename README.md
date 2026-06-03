@@ -1,36 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Medical Device Inventory Dashboard
 
-## Getting Started
+A multi-framework frontend dashboard for managing medical device inventory,
+inspection risk, status changes, and location records.
 
-First, run the development server:
+This project demonstrates the same product experience implemented through four
+frontend architecture entry points:
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Vanilla JavaScript
+- React
+- Vue
+- Angular
+
+Each mode can be selected from the architecture switcher in the UI. The active
+framework is mounted at runtime, and the previous framework instance is
+unmounted cleanly before the next one takes over.
+
+## Run Locally
+
+Install dependencies:
+
+```shell
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Start the Vite development server:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```shell
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open [http://localhost:3000](http://localhost:3000).
 
-## Learn More
+## Project Summary
 
-To learn more about Next.js, take a look at the following resources:
+The app is frontend-only. It does not require MongoDB, Next.js, a backend
+database, or an API server.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Device records are persisted in `localStorage`, and a mock socket service
+simulates live device status updates in the browser. The UI includes search,
+filters, sorting, local selection updates, inspection-risk analytics, chart
+panels, activity history, and toast notifications.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Multi-Framework Architecture
 
-## Deploy on Vercel
+The project separates framework mounting from business logic:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `src/frameworks/vanilla/`: mounts the Vanilla JavaScript Web Components app
+- `src/frameworks/react/`: mounts the React runtime entry point
+- `src/frameworks/vue/`: mounts the Vue runtime entry point
+- `src/frameworks/angular/`: mounts the Angular runtime entry point
+- `src/frameworks/architectureHost.js`: coordinates framework switching
+- `src/app/`: shared controller, renderer, and application composition
+- `src/domain/`: device selectors, inspection policy, metrics, and mutations
+- `src/services/`: repository and mock realtime socket services
+- `src/storage/`: localStorage adapter
+- `src/components/`: shared Web Components used as the dashboard design system
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+React, Vue, and Angular are real runtime dependencies loaded through Vite
+dynamic imports. They do not only change labels; each mode has its own mount and
+unmount lifecycle.
+
+## Features
+
+- Multi-framework switcher for Vanilla JavaScript, React, Vue, and Angular
+- Native Web Components with Shadow DOM and component-scoped CSS
+- Shared domain/service/state layers across all framework modes
+- Section-level rendering and local UI updates to reduce full-page refreshes
+- URL-synced search, filters, sorting, selected device, and architecture mode
+- `localStorage` persistence through a repository-style service
+- Mock realtime device status updates
+- Responsive dashboard layout for desktop, tablet, and mobile
+- Operational analytics with readiness, status mix, inspection risk, and category charts
+
+## Commands
+
+```shell
+npm run dev
+npm run build
+npm run preview
+```
