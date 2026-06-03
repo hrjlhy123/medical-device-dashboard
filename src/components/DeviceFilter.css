@@ -3,6 +3,11 @@
   grid-template-columns: minmax(0, 5fr) minmax(0, 2fr) minmax(0, 2fr) minmax(0, 2fr);
   gap: 14px;
   margin-bottom: 24px;
+  padding: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.74);
+  box-shadow: var(--shadow-card-soft);
 }
 
 .toolbar input,
@@ -14,7 +19,18 @@
   border: 1px solid var(--color-border2);
   border-radius: 12px;
   padding: 12px 14px;
+  background: var(--color-surface);
   font-size: 15px;
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.toolbar input:focus,
+.toolbar select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(29, 127, 140, 0.15);
+  outline: none;
 }
 
 .form-field,

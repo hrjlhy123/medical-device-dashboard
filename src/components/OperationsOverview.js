@@ -1,3 +1,5 @@
+import { getAssetPath } from "../utils/assetPath.js";
+
 export class OperationsOverview extends HTMLElement {
   constructor() {
     super();
@@ -32,7 +34,7 @@ export class OperationsOverview extends HTMLElement {
 
   render() {
     this.shadowRoot.innerHTML = /* html */ `
-      <link rel="stylesheet" href="/src/components/OperationsOverview.css">
+      <link rel="stylesheet" href="${getAssetPath("src/components/OperationsOverview.css")}">
       <section class="overview" aria-label="Operational overview">
         <div class="section-header">
           <div>

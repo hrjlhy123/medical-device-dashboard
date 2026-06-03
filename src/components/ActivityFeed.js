@@ -1,5 +1,7 @@
 import { formatTime } from "../utils/formatDateTime.js";
 
+import { getAssetPath } from "../utils/assetPath.js";
+
 export class ActivityFeed extends HTMLElement {
   constructor() {
     super();
@@ -50,7 +52,7 @@ export class ActivityFeed extends HTMLElement {
 
   render() {
     this.shadowRoot.innerHTML = /* html */ `
-      <link rel="stylesheet" href="/src/components/ActivityFeed.css">
+      <link rel="stylesheet" href="${getAssetPath("src/components/ActivityFeed.css")}">
       <section class="activity-panel" aria-label="Live activity">
         <div class="panel-header">
           <div>

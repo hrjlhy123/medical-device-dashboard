@@ -10,10 +10,22 @@
 
 .section-header,
 .chart-card {
-  background: var(--color-surface);
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(248, 251, 253, 0.92));
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
+}
+
+.section-header::before,
+.chart-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent), transparent);
 }
 
 .eyebrow,
@@ -29,7 +41,7 @@
   justify-content: space-between;
   gap: 20px;
   align-items: center;
-  padding: 16px 20px;
+  padding: 18px 20px 16px;
 }
 
 .eyebrow {
@@ -53,6 +65,15 @@
   font-size: 13px;
 }
 
+.dataset-label,
+.chart-title span {
+  border-radius: 999px;
+  background: #eef6f8;
+  color: var(--color-primary-strong);
+  font-weight: 700;
+  padding: 5px 9px;
+}
+
 .chart-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -62,7 +83,7 @@
 .chart-card {
   display: grid;
   min-width: 0;
-  padding: 18px;
+  padding: 20px 18px 18px;
 }
 
 .readiness-card {
@@ -95,8 +116,9 @@
   aspect-ratio: 1;
   border-radius: 999px;
   background:
-    radial-gradient(circle at center, var(--color-surface) 58%, transparent 60%),
+    radial-gradient(circle at center, var(--color-surface) 57%, transparent 59%),
     conic-gradient(var(--color-primary) var(--score-percent), #e2e8f0 0);
+  box-shadow: inset 0 0 0 1px rgba(20, 35, 60, 0.06);
   display: grid;
   place-items: center;
 }
@@ -133,6 +155,7 @@
   aspect-ratio: 1;
   border-radius: 999px;
   position: relative;
+  box-shadow: 0 8px 18px rgba(20, 35, 60, 0.08);
 }
 
 .donut::after {
@@ -209,13 +232,15 @@
   height: 10px;
   overflow: hidden;
   border-radius: 999px;
-  background: #e2e8f0;
+  background: #dfe8f1;
+  box-shadow: inset 0 1px 2px rgba(20, 35, 60, 0.08);
 }
 
 .bar-fill {
   height: 100%;
   border-radius: inherit;
   background: linear-gradient(90deg, var(--color-primary), #1d5fbf);
+  box-shadow: 0 0 14px rgba(29, 127, 140, 0.2);
 }
 
 .empty-chart {

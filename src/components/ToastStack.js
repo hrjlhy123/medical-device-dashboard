@@ -1,3 +1,5 @@
+import { getAssetPath } from "../utils/assetPath.js";
+
 export class ToastStack extends HTMLElement {
   constructor() {
     super();
@@ -39,7 +41,7 @@ export class ToastStack extends HTMLElement {
 
   render() {
     this.shadowRoot.innerHTML = /* html */ `
-      <link rel="stylesheet" href="/src/components/ToastStack.css">
+      <link rel="stylesheet" href="${getAssetPath("src/components/ToastStack.css")}">
       <div class="toast-stack" aria-live="polite"></div>
     `;
 

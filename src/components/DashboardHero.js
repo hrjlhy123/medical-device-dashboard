@@ -1,4 +1,5 @@
 import { getArchitectureMode } from "../architectures/architectureRegistry.js";
+import { getAssetPath } from "../utils/assetPath.js";
 
 export class DashboardHero extends HTMLElement {
   constructor() {
@@ -18,7 +19,7 @@ export class DashboardHero extends HTMLElement {
 
   render() {
     this.shadowRoot.innerHTML = /* html */ `
-      <link rel="stylesheet" href="/src/components/DashboardHero.css">
+      <link rel="stylesheet" href="${getAssetPath("src/components/DashboardHero.css")}">
       <div class="hero">
         <div>
           <p class="eyebrow">Applied Medical Practice Project</p>

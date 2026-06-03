@@ -1,3 +1,5 @@
+import { getAssetPath } from "../utils/assetPath.js";
+
 export class InspectionQueue extends HTMLElement {
   constructor() {
     super();
@@ -16,7 +18,7 @@ export class InspectionQueue extends HTMLElement {
 
   render() {
     this.shadowRoot.innerHTML = /* html */ `
-      <link rel="stylesheet" href="/src/components/InspectionQueue.css">
+      <link rel="stylesheet" href="${getAssetPath("src/components/InspectionQueue.css")}">
       <section class="queue" aria-label="Inspection queue">
         <div class="panel-header">
           <div>

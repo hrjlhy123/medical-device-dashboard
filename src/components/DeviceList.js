@@ -1,3 +1,5 @@
+import { getAssetPath } from "../utils/assetPath.js";
+
 export class DeviceList extends HTMLElement {
   constructor() {
     super();
@@ -102,7 +104,7 @@ export class DeviceList extends HTMLElement {
     }
 
     this.shadowRoot.innerHTML = /* html */ `
-      <link rel="stylesheet" href="/src/components/DeviceList.css">
+      <link rel="stylesheet" href="${getAssetPath("src/components/DeviceList.css")}">
       <div class="device-grid"></div>
     `;
 

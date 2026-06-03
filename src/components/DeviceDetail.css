@@ -1,9 +1,21 @@
 :host {
   display: block;
-  background: var(--color-surface);
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(248, 251, 253, 0.94));
+  border: 1px solid var(--color-border);
   border-radius: 18px;
   padding: 24px;
   box-shadow: var(--shadow-card);
+}
+
+:host::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent), transparent);
 }
 
 :host(.empty-detail) {
@@ -54,6 +66,15 @@ h2 {
   padding: 11px 12px;
   font-size: 14px;
   background: var(--color-surface);
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.detail-actions select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(29, 127, 140, 0.15);
+  outline: none;
 }
 
 .delete-button {
@@ -65,6 +86,7 @@ h2 {
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
+  box-shadow: 0 10px 20px rgba(180, 35, 24, 0.16);
 }
 
 .delete-button:hover {

@@ -1,3 +1,5 @@
+import { getAssetPath } from "../utils/assetPath.js";
+
 export class DeviceCard extends HTMLElement {
   constructor() {
     super();
@@ -46,7 +48,7 @@ export class DeviceCard extends HTMLElement {
     }
 
     this.shadowRoot.innerHTML = /* html */ `
-      <link rel="stylesheet" href="/src/components/DeviceCard.css">
+      <link rel="stylesheet" href="${getAssetPath("src/components/DeviceCard.css")}">
 
       <article class="card">
         <div class="card-header">

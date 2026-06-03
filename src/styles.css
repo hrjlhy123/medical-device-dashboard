@@ -1,8 +1,11 @@
 :root {
-  --color-bg: #f4f7fb;
+  --color-bg: #eef3f8;
   --color-surface: #ffffff;
+  --color-surface-soft: #f8fbfd;
   --color-primary: #1d7f8c;
+  --color-primary-strong: #176b75;
   --color-primary-soft: #dbeafe;
+  --color-accent: #1d5fbf;
   --color-text: #172033;
   --color-detail: #5c677d;
   --color-detail2: #334155;
@@ -20,7 +23,8 @@
   --button-delete-hover: #8f1d14;
   --radius-md: 12px;
   --radius-lg: 18px;
-  --shadow-card: 0 12px 30px rgba(20, 35, 60, 0.08);
+  --shadow-card: 0 14px 34px rgba(20, 35, 60, 0.1);
+  --shadow-card-soft: 0 8px 20px rgba(20, 35, 60, 0.06);
   --font-main: Arial, Helvetica, sans-serif;
 }
 
@@ -31,14 +35,29 @@
 body {
   margin: 0;
   font-family: var(--font-main);
-  background: var(--color-bg);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(238, 243, 248, 0.94) 280px),
+    linear-gradient(90deg, rgba(29, 127, 140, 0.06) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(29, 95, 191, 0.05) 1px, transparent 1px),
+    var(--color-bg);
+  background-size: auto, 32px 32px, 32px 32px, auto;
   color: var(--color-text);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent), #147a45);
+  height: 4px;
+  z-index: 10;
 }
 
 .app {
   width: min(1440px, calc(100% - 72px));
   margin: 0 auto;
-  padding: 36px 0;
+  padding: 42px 0;
 }
 
 .app-header {
@@ -76,6 +95,7 @@ toast-stack {
 .loading-state,
 .error-state {
   background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 14px;
   padding: 18px;
   margin-bottom: 20px;
@@ -104,6 +124,6 @@ toast-stack {
 @media (max-width: 760px) {
   .app {
     width: min(100% - 28px, 1440px);
-    padding: 24px 0;
+    padding: 28px 0;
   }
 }

@@ -1,3 +1,5 @@
+import { getAssetPath } from "../utils/assetPath.js";
+
 export class DeviceForm extends HTMLElement {
   constructor() {
     super();
@@ -65,7 +67,7 @@ export class DeviceForm extends HTMLElement {
 
   render() {
     this.shadowRoot.innerHTML = /* html */ `
-      <link rel="stylesheet" href="/src/components/DeviceForm.css">
+      <link rel="stylesheet" href="${getAssetPath("src/components/DeviceForm.css")}">
       <div class="form-panel">
         <h2>Add New Device</h2>
         <form class="device-form">
