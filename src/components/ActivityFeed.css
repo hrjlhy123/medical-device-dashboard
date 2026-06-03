@@ -13,7 +13,7 @@
   position: relative;
   overflow: hidden;
   background:
-    linear-gradient(145deg, rgba(255, 255, 255, 0.99), rgba(247, 250, 252, 0.95) 58%, rgba(238, 244, 249, 0.93));
+    linear-gradient(145deg, #ffffff, #f4f7fa 62%, #edf3f8);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   box-shadow:
@@ -26,8 +26,8 @@
   content: "";
   position: absolute;
   inset: 0 0 auto;
-  height: 4px;
-  background: linear-gradient(90deg, #2563eb, #0f766e, transparent);
+  height: 5px;
+  background: var(--rail-gradient);
 }
 
 .panel-header {
@@ -53,8 +53,8 @@
 
 .panel-header span {
   min-width: 30px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #ecfeff, #e0f2fe);
+  border-radius: 5px;
+  background: linear-gradient(180deg, #f6fbfd, #e8f2f8);
   color: var(--color-primary);
   font-weight: 800;
   text-align: center;
@@ -80,9 +80,9 @@
   width: 10px;
   height: 10px;
   margin-top: 5px;
-  border-radius: 999px;
+  border-radius: 2px;
   background: var(--color-primary);
-  box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.12);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
 }
 
 .activity-item.warning .activity-dot {
