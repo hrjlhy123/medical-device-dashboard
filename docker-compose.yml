@@ -1,0 +1,9 @@
+services:
+  medical-device-ops:
+    build: .
+    container_name: medical-device-ops
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+    ports:
+      - "3001:3001"

@@ -2,7 +2,7 @@ export const vanillaArchitecture = {
   id: "vanilla",
   label: "Vanilla JavaScript",
   description:
-    "A vanilla JavaScript dashboard using native Web Components, CustomEvent communication, localStorage persistence, and section-level rendering.",
+    "A vanilla JavaScript operations platform using Web Components, CustomEvent communication, section-level rendering, and an optional Node API layer.",
   pattern:
-    "Web Components + Shadow DOM + repository service + lightweight Proxy store",
+    "Web Components + Shadow DOM + repository service + RBAC API + Proxy store",
 };

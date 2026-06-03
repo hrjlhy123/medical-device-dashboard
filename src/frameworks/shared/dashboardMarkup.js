@@ -5,6 +5,7 @@ export function createDashboardMarkup() {
       <architecture-switcher></architecture-switcher>
     </header>
 
+    <engineering-evidence></engineering-evidence>
     <operations-overview></operations-overview>
     <device-filter></device-filter>
     <connection-status></connection-status>

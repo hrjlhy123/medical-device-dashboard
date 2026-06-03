@@ -14,6 +14,7 @@ function DashboardShell({ shellRef }) {
       element("dashboard-hero"),
       element("architecture-switcher"),
     ),
+    element("engineering-evidence"),
     element("operations-overview"),
     element("device-filter"),
     element("connection-status"),

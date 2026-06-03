@@ -7,6 +7,7 @@ function createVueDashboardShell(shellRef) {
       h("dashboard-hero"),
       h("architecture-switcher"),
     ]),
+    h("engineering-evidence"),
     h("operations-overview"),
     h("device-filter"),
     h("connection-status"),

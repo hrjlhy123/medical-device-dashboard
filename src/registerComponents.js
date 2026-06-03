@@ -9,6 +9,7 @@ import { OperationsOverview } from "./components/OperationsOverview.js";
 import { InspectionQueue } from "./components/InspectionQueue.js";
 import { ToastStack } from "./components/ToastStack.js";
 import { ArchitectureSwitcher } from "./components/ArchitectureSwitcher.js";
+import { EngineeringEvidence } from "./components/EngineeringEvidence.js";
 // import { DeviceDetail } from "./components/DeviceDetail.js";
 
 const defineCustomElement = (name, elementClass) => {
@@ -29,5 +30,6 @@ export function registerComponents() {
   defineCustomElement("inspection-queue", InspectionQueue);
   defineCustomElement("toast-stack", ToastStack);
   defineCustomElement("architecture-switcher", ArchitectureSwitcher);
+  defineCustomElement("engineering-evidence", EngineeringEvidence);
 //   defineCustomElement("device-detail", DeviceDetail);
 }

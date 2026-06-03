@@ -23,7 +23,7 @@ export class DashboardHero extends HTMLElement {
       <div class="hero">
         <div>
           <p class="eyebrow">Applied Medical Practice Project</p>
-          <h1>Medical Device Inventory Dashboard</h1>
+          <h1>Medical Device Operations Platform</h1>
           <p class="subtitle">
             ${this._architecture.description}
           </p>
