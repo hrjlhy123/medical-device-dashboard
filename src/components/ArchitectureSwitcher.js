@@ -46,7 +46,7 @@ export class ArchitectureSwitcher extends HTMLElement {
   render() {
     this.shadowRoot.innerHTML = /* html */ `
       <style>${architectureSwitcherCss}</style>
-      <section class="switcher" aria-label="Architecture switcher">
+      <div class="switcher" role="group" aria-label="Framework demo">
         ${architectureModes
           .map(
             (mode) => /* html */ `
@@ -56,7 +56,7 @@ export class ArchitectureSwitcher extends HTMLElement {
             `,
           )
           .join("")}
-      </section>
+      </div>
     `;
     this.updateButtons();
   }

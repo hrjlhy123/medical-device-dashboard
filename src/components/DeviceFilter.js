@@ -71,18 +71,18 @@ export class DeviceFilter extends HTMLElement {
       <style>${deviceFilterCss}</style>
       <div class="toolbar">
         <div class="filter-field">
-          <label for="device-search">Search Devices</label>
+          <label for="device-search">Search</label>
           <input
             id="device-search"
-            type="text"
-            placeholder="Search by name, category, or location..."
+            type="search"
+            placeholder="Name, category, or location"
           >
         </div>
 
         <div class="filter-field">
-          <label for="status-filter">Status Filter</label>
+          <label for="status-filter">Status</label>
           <select id="status-filter">
-            <option value="All">All Statuses</option>
+            <option value="All">Any status</option>
             <option value="Available">Available</option>
             <option value="In Use">In Use</option>
             <option value="Maintenance">Maintenance</option>
@@ -90,9 +90,9 @@ export class DeviceFilter extends HTMLElement {
         </div>
 
         <div class="filter-field">
-          <label for="risk-filter">Inspection Risk</label>
+          <label for="risk-filter">Inspection</label>
           <select id="risk-filter">
-            <option value="All">All Risks</option>
+            <option value="All">Any risk</option>
             <option value="critical">Overdue</option>
             <option value="warning">Due Soon</option>
             <option value="healthy">Current</option>
@@ -100,12 +100,12 @@ export class DeviceFilter extends HTMLElement {
         </div>
 
         <div class="filter-field">
-          <label for="sort-by">Sort By</label>
+          <label for="sort-by">Sort by</label>
           <select id="sort-by">
-            <option value="inspectionRisk">Inspection Risk</option>
-            <option value="name">Device Name</option>
+            <option value="inspectionRisk">Inspection</option>
+            <option value="name">Device name</option>
             <option value="status">Status</option>
-            <option value="lastInspected">Last Inspected</option>
+            <option value="lastInspected">Last inspected</option>
           </select>
         </div>
       </div>

@@ -8,7 +8,7 @@ export class ConnectionStatus extends HTMLElement {
     this.attachShadow({ mode: "open" });
     this._connection = {
       lastEventAt: null,
-      message: "Mock socket idle",
+      message: "Waiting to start",
       status: "offline",
     };
   }
@@ -28,14 +28,12 @@ export class ConnectionStatus extends HTMLElement {
   render() {
     this.shadowRoot.innerHTML = /* html */ `
       <style>${connectionStatusCss}</style>
-      <section class="connection">
+      <div class="connection">
         <span class="dot" aria-hidden="true"></span>
-        <div>
-          <strong></strong>
-          <span></span>
-        </div>
+        <strong>Simulated updates</strong>
+        <span class="message"></span>
         <time></time>
-      </section>
+      </div>
     `;
     this.updateContent();
   }
@@ -48,23 +46,13 @@ export class ConnectionStatus extends HTMLElement {
       return;
     }
 
-    shell.className = `connection ${this._connection.status}`;
-    this.shadowRoot.querySelector("strong").textContent = this.getStatusLabel();
-    this.shadowRoot.querySelector("div span").textContent = this._connection.message;
-    this.shadowRoot.querySelector("time").textContent = formatTime(
-      this._connection.lastEventAt,
-    );
-  }
+    const { lastEventAt, message, status } = this._connection;
+    shell.className = `connection ${status}`;
+    this.shadowRoot.querySelector(".message").textContent = message;
 
-  getStatusLabel() {
-    if (this._connection.status === "online") {
-      return "Mock socket online";
-    }
-
-    if (this._connection.status === "connecting") {
-      return "Mock socket connecting";
-    }
-
-    return "Mock socket offline";
+    const time = this.shadowRoot.querySelector("time");
+    time.hidden = !lastEventAt;
+    time.dateTime = lastEventAt || "";
+    time.textContent = lastEventAt ? formatTime(lastEventAt) : "";
   }
 }

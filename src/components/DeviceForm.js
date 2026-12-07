@@ -68,11 +68,11 @@ export class DeviceForm extends HTMLElement {
   render() {
     this.shadowRoot.innerHTML = /* html */ `
       <style>${deviceFormCss}</style>
-      <div class="form-panel">
-        <h2>Add New Device</h2>
+      <details class="form-panel">
+        <summary part="summary">Add a device</summary>
         <form class="device-form">
           <div class="form-field">
-            <label for="device-name">Device Name</label>
+            <label for="device-name">Device name</label>
             <input
               id="device-name"
               name="name"
@@ -104,7 +104,7 @@ export class DeviceForm extends HTMLElement {
             </select>
           </div>
           <div class="form-field">
-            <label for="device-last-inspected">Last Inspected</label>
+            <label for="device-last-inspected">Last inspected</label>
             <input 
               id="device-last-inspected" 
               name="lastInspected" 
@@ -126,11 +126,11 @@ export class DeviceForm extends HTMLElement {
             >
           </div>
 
-          <p class="form-error" hidden></p>
+          <p class="form-error" role="alert" hidden></p>
 
-          <button type="submit">Add Device</button>
+          <button type="submit">Add device</button>
         </form>
-      </div>
+      </details>
     `;
   }
 }

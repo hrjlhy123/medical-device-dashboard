@@ -50,22 +50,22 @@ export class DeviceCard extends HTMLElement {
     this.shadowRoot.innerHTML = /* html */ `
       <style>${deviceCardCss}</style>
 
-      <article class="card">
-        <div class="card-header">
-          <h2></h2>
+      <div class="row">
+        <div class="identity">
+          <div class="device">
+            <span class="device-name"></span>
+            <span class="category"></span>
+          </div>
+          <span class="device-location"></span>
+        </div>
+        <div class="state">
           <span class="status"></span>
+          <div class="inspection">
+            <span class="inspection-badge"></span>
+            <time class="device-inspection"></time>
+          </div>
         </div>
-        <p class="category"></p>
-        <div class="asset-strip">
-          <span class="asset-code"></span>
-          <span>Clinical Ops</span>
-        </div>
-        <div class="device-meta">
-          <p><strong>Location:</strong> <span class="device-location"></span></p>
-          <p><strong>Last inspected:</strong> <span class="device-inspection"></span></p>
-          <p><strong>Inspection:</strong> <span class="inspection-badge"></span></p>
-        </div>
-      </article>
+      </div>
     `;
 
     this._hasRenderedShell = true;
@@ -76,25 +76,25 @@ export class DeviceCard extends HTMLElement {
       return;
     }
 
+    const { name, status, category, location, lastInspected, inspection } = this._device;
     const statusElement = this.shadowRoot.querySelector(".status");
-
-    this.shadowRoot.querySelector("h2").textContent = this._device.name;
-    statusElement.textContent = this._device.status;
-    statusElement.className = `status ${this._device.status.replace(" ", "-")}`;
-    this.shadowRoot.querySelector(".category").textContent = this._device.category;
-    this.shadowRoot.querySelector(".asset-code").textContent =
-      `MD-${String(this._device.id).padStart(4, "0")}`;
-    this.shadowRoot.querySelector(".device-location").textContent =
-      this._device.location;
-    this.shadowRoot.querySelector(".device-inspection").textContent =
-      this._device.lastInspected;
-
+    const inspectionDate = this.shadowRoot.querySelector(".device-inspection");
     const inspectionBadge = this.shadowRoot.querySelector(".inspection-badge");
-    const inspection = this._device.inspection;
+    const inspectionLabel = inspection?.label || "Not evaluated";
 
-    inspectionBadge.textContent = inspection
-      ? `${inspection.label} · ${inspection.ageDays} days`
-      : "Not evaluated";
+    this.shadowRoot.querySelector(".device-name").textContent = name;
+    this.shadowRoot.querySelector(".category").textContent = category;
+    this.shadowRoot.querySelector(".device-location").textContent = location;
+    statusElement.textContent = status;
+    statusElement.className = `status ${status.replace(" ", "-")}`;
+    inspectionDate.textContent = lastInspected;
+    inspectionDate.dateTime = lastInspected;
+    inspectionBadge.textContent = inspectionLabel;
     inspectionBadge.className = `inspection-badge ${inspection?.severity || "unknown"}`;
+
+    this.setAttribute(
+      "aria-label",
+      `${name}, ${category}. Location: ${location}. Status: ${status}. Inspection: ${inspectionLabel}. Last inspected: ${lastInspected}.`,
+    );
   }
 }

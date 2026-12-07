@@ -25,6 +25,8 @@ export class DeviceList extends HTMLElement {
     } else {
       this.updateCards();
     }
+
+    this.placeDetailsLink();
   }
 
   selectDevice(selectedDevice) {
@@ -35,6 +37,7 @@ export class DeviceList extends HTMLElement {
     }
 
     this.updateSelectedCards();
+    this.placeDetailsLink();
   }
 
   patchDevice(updatedDevice, selectedDevice) {
@@ -68,6 +71,7 @@ export class DeviceList extends HTMLElement {
       device: updatedDevice,
       selected: this._selectedDevice?.id === updatedDevice.id,
     });
+    this.placeDetailsLink();
 
     return true;
   }
@@ -105,23 +109,33 @@ export class DeviceList extends HTMLElement {
 
     this.shadowRoot.innerHTML = /* html */ `
       <style>${deviceListCss}</style>
-      <div class="device-grid"></div>
+      <div class="device-register">
+        <div class="column-labels" aria-hidden="true" hidden>
+          <span>Device</span>
+          <span>Location</span>
+          <span>Status</span>
+          <span>Inspection</span>
+        </div>
+        <div class="device-grid"></div>
+        <p class="empty-state">No devices match your filters.</p>
+      </div>
     `;
+
+    this._detailsLink = document.createElement("a");
+    this._detailsLink.className = "details-link";
+    this._detailsLink.href = "#selected-device";
+    this._detailsLink.textContent = "View details";
 
     this._hasRenderedShell = true;
   }
 
   renderCards() {
     const grid = this.shadowRoot.querySelector(".device-grid");
-    grid.innerHTML = "";
-
-    if (this._devices.length === 0) {
-      const emptyState = document.createElement("p");
-      emptyState.className = "empty-state";
-      emptyState.textContent = "No devices match your search.";
-      grid.append(emptyState);
-      return;
-    }
+    const columnLabels = this.shadowRoot.querySelector(".column-labels");
+    const emptyState = this.shadowRoot.querySelector(".empty-state");
+    grid.replaceChildren();
+    columnLabels.hidden = this._devices.length === 0;
+    emptyState.hidden = this._devices.length !== 0;
 
     this._devices.forEach((device) => {
       const card = document.createElement("device-card");
@@ -158,6 +172,16 @@ export class DeviceList extends HTMLElement {
         selected: this._selectedDevice?.id === device.id,
       });
     });
+  }
+
+  placeDetailsLink() {
+    const selectedCard = this.shadowRoot.querySelector("device-card.selected");
+
+    if (!selectedCard) {
+      this._detailsLink.remove();
+    } else if (selectedCard.nextElementSibling !== this._detailsLink) {
+      selectedCard.after(this._detailsLink);
+    }
   }
 
   handleListClick = (event) => {

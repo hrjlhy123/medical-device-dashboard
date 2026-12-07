@@ -1,33 +1,83 @@
 :host {
   display: block;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+* {
   box-sizing: border-box;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+.device-register {
+  --register-columns: minmax(0, 1.45fr) minmax(0, 0.9fr) minmax(0, 0.8fr) minmax(0, 0.9fr);
+  --register-areas: "device location status inspection";
+  --register-group-display: contents;
+  --register-gap: 16px;
+  --register-padding: 16px;
+  overflow: clip;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
 }
 
-.device-grid {
+.column-labels {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  grid-template-columns: var(--register-columns);
+  gap: var(--register-gap);
+  border-bottom: 1px solid var(--color-border);
+  padding: 10px var(--register-padding);
+  background: var(--color-surface-soft);
+  color: var(--color-detail);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.column-labels[hidden] {
+  display: none;
+}
+
+device-card:not(:first-child) {
+  border-top: 1px solid var(--color-border);
+}
+
+.details-link {
+  display: none;
+}
+
+@media (max-width: 920px) {
+  .details-link {
+    display: block;
+    padding: 0 var(--register-padding) 11px;
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+    box-shadow: inset 3px 0 var(--color-primary);
+    font-size: 0.8125rem;
+    font-weight: 650;
+  }
+
+  .details-link:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+  }
 }
 
 .empty-state {
   margin: 0;
-  text-align: center;
+  padding: 32px var(--register-padding);
   color: var(--color-muted);
-  background: var(--color-surface);
-  border: 1px dashed var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: 20px;
-  margin-top: 32px;
+  text-align: center;
 }
 
-@media (max-width: 760px) {
-  .device-grid {
-    grid-template-columns: 1fr;
+@container (max-width: 540px) {
+  .device-register {
+    --register-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    --register-areas: "identity state";
+    --register-group-display: flex;
+    --register-gap: 14px;
+    --register-padding: 12px;
+  }
+
+  .column-labels {
+    display: none;
   }
 }

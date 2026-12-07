@@ -6,6 +6,13 @@ import {
 } from "../domain/devices/deviceSelectors.js";
 
 export function createDashboardRenderer(elements) {
+  const summaryMetrics = {
+    total: elements.inventorySummary.querySelector('[data-metric="total"]'),
+    available: elements.inventorySummary.querySelector('[data-metric="available"]'),
+    dueSoon: elements.inventorySummary.querySelector('[data-metric="due-soon"]'),
+    overdue: elements.inventorySummary.querySelector('[data-metric="overdue"]'),
+  };
+
   const getFilteredDeviceView = (state) =>
     getFilteredDevices(state.devices, {
       riskFilter: state.riskFilter,
@@ -16,7 +23,7 @@ export function createDashboardRenderer(elements) {
 
   const renderArchitecture = (state) => {
     elements.architectureSwitcher.value = state.architectureMode;
-    elements.dashboardHero.architecture = state.architectureMode;
+    elements.engineeringEvidence.architecture = state.architectureMode;
   };
 
   const renderFilters = (state) => {
@@ -74,11 +81,25 @@ export function createDashboardRenderer(elements) {
     }
   };
 
+  const renderInventoryOverview = (state) => {
+    const dashboard = getOperationalDashboard(state.devices);
+    const hasData = !state.isLoading && !state.loadError;
+    const available = dashboard.statusDistribution.find((item) => item.className === "available");
+
+    summaryMetrics.total.textContent = hasData ? dashboard.total : "—";
+    summaryMetrics.available.textContent = hasData ? available.value : "—";
+    summaryMetrics.dueSoon.textContent = hasData ? dashboard.insights.dueSoonCount : "—";
+    summaryMetrics.overdue.textContent = hasData ? dashboard.insights.overdueCount : "—";
+    summaryMetrics.overdue.classList.toggle("has-overdue", hasData && dashboard.insights.overdueCount > 0);
+    elements.operationsOverview.hidden = !hasData;
+    elements.operationsOverview.dashboard = dashboard;
+  };
+
   const renderOperations = (state) => {
     elements.connectionStatus.connection = state.connection;
     elements.activityFeed.entries = state.activityLog;
     elements.inspectionQueue.items = getInspectionQueue(state.devices);
-    elements.operationsOverview.dashboard = getOperationalDashboard(state.devices);
+    renderInventoryOverview(state);
     elements.toastStack.toasts = state.toasts;
   };
 
@@ -104,6 +125,7 @@ export function createDashboardRenderer(elements) {
     }
 
     elements.connectionStatus.connection = state.connection;
+    renderInventoryOverview(state);
 
     if (activity) {
       elements.activityFeed.prependEntry(activity, state.activityLog);

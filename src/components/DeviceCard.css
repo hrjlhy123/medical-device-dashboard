@@ -1,156 +1,127 @@
 :host {
   display: block;
-  box-sizing: border-box;
   min-width: 0;
-  max-width: 100%;
   cursor: pointer;
-  outline: none;
 }
 
-*,
-*::before,
-*::after {
+* {
   box-sizing: border-box;
 }
 
-.card {
-  position: relative;
-  overflow: hidden;
-  background:
-    linear-gradient(145deg, #ffffff, #f4f7fa 60%, #edf3f8);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: 20px;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    var(--shadow-card);
-  cursor: pointer;
-  transition:
-    transform 0.16s ease,
-    border-color 0.16s ease,
-    box-shadow 0.16s ease;
-}
-
-.card::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 5px;
-  background: var(--rail-gradient);
-}
-
-:host(:hover) .card,
-:host(:focus-visible) .card {
-  transform: translateY(-1px);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 18px 32px rgba(15, 23, 42, 0.16),
-    0 2px 0 rgba(15, 23, 42, 0.06);
-}
-
-:host(.selected) .card {
-  border-color: var(--color-primary);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 18px 32px rgba(15, 118, 110, 0.18),
-    0 2px 0 rgba(15, 118, 110, 0.18);
-}
-
-:host(.focus) .card {
-  outline: 3px solid rgba(15, 118, 110, 0.28);
-  outline-offset: 3px;
-}
-
-.card-header {
-  display: flex;
-  justify-content: space-between;
-  gap: 14px;
+.row {
+  display: grid;
+  grid-template-columns: var(--register-columns, 1fr);
+  grid-template-areas: var(--register-areas, none);
   align-items: start;
-}
-
-.card h2 {
-  margin: 0;
-  font-size: 20px;
+  gap: var(--register-gap, 12px);
   min-width: 0;
+  padding: 13px var(--register-padding, 16px);
+  color: var(--color-detail2);
+  font-size: 0.875rem;
+  line-height: 1.4;
   overflow-wrap: anywhere;
 }
 
+:host(:hover) .row {
+  background: var(--color-surface-soft);
+}
+
+:host(.selected) .row {
+  background: var(--color-primary-soft);
+  box-shadow: inset 3px 0 var(--color-primary);
+}
+
+:host(:focus-visible) {
+  outline: none;
+}
+
+:host(:focus-visible) .row {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+.identity,
+.state {
+  display: var(--register-group-display, contents);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  min-width: 0;
+}
+
+.identity {
+  grid-area: identity;
+}
+
+.state {
+  grid-area: state;
+}
+
+.device {
+  grid-area: device;
+}
+
+.device-name {
+  color: var(--color-text);
+  font-weight: 650;
+}
+
 .category,
-.device-meta {
+.device-inspection {
+  display: block;
+  margin-top: 2px;
   color: var(--color-muted);
+  font-size: 0.8125rem;
 }
 
-.category {
-  margin: 8px 0 10px;
+.device-inspection {
+  font-variant-numeric: tabular-nums;
 }
 
-.asset-strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 18px;
+.device-location {
+  grid-area: location;
 }
 
-.asset-strip span {
-  border: 1px solid var(--color-border);
-  border-radius: 5px;
-  background: linear-gradient(180deg, #f8fbfd, #e8f0f6);
-  color: var(--color-primary-strong);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  padding: 4px 8px;
-  text-transform: uppercase;
-}
-
-.device-meta p {
-  margin: 8px 0 0;
+.inspection {
+  grid-area: inspection;
 }
 
 .inspection-badge {
-  display: inline-flex;
-  border-radius: 5px;
-  padding: 3px 8px;
-  font-size: 12px;
-  font-weight: 800;
-}
-
-.inspection-badge.healthy {
-  color: var(--status-available);
-  background: var(--status-available-bg);
+  font-weight: 600;
 }
 
 .inspection-badge.warning {
   color: var(--status-maintenance);
-  background: var(--status-maintenance-bg);
 }
 
 .inspection-badge.critical {
   color: var(--color-error);
-  background: #fee2e2;
 }
 
 .status {
+  grid-area: status;
   display: inline-flex;
-  white-space: nowrap;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  border-radius: 5px;
-  padding: 6px 10px;
-  font-size: 13px;
-  font-weight: 700;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+}
+
+.status::before {
+  content: "";
+  flex: 0 0 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
 }
 
 .status.Available {
   color: var(--status-available);
-  background: var(--status-available-bg);
 }
 
 .status.In-Use {
   color: var(--status-in-use);
-  background: var(--status-in-use-soft-bg);
 }
 
 .status.Maintenance {
   color: var(--status-maintenance);
-  background: var(--status-maintenance-bg);
 }

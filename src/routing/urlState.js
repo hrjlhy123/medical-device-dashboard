@@ -31,7 +31,8 @@ export function createUrlState() {
       }
 
       const queryString = params.toString();
-      const nextUrl = queryString ? `/?${queryString}` : "/";
+      const { pathname, hash } = window.location;
+      const nextUrl = queryString ? `${pathname}?${queryString}${hash}` : `${pathname}${hash}`;
 
       if (replace) {
         history.replaceState(null, "", nextUrl);

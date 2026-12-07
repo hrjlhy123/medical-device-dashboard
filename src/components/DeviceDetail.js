@@ -41,8 +41,8 @@ export class DeviceDetail extends HTMLElement {
 
     this.shadowRoot.innerHTML = /* html */ `
       <style>${deviceDetailCss}</style>
-      <h2>Device Details</h2>
-      <p>Select a device to view inspection and location details.</p>
+      <h2>Device details</h2>
+      <p class="empty-message">Select a device from the inventory.</p>
     `;
     this._mode = "empty";
   }
@@ -50,29 +50,28 @@ export class DeviceDetail extends HTMLElement {
   renderDetailShell() {
     this.shadowRoot.innerHTML = /* html */ `
       <style>${deviceDetailCss}</style>
-      <h2></h2>
-      <span class="status"></span>
-      <div class="detail-section">
-        <p><strong>Category:</strong> <span class="detail-category"></span></p>
-        <p><strong>Location:</strong> <span class="detail-location"></span></p>
-        <p><strong>Last inspected:</strong> <span class="detail-inspection"></span></p>
-        <p><strong>Inspection status:</strong> <span class="inspection-badge"></span></p>
-      </div>
+      <header class="detail-heading">
+        <h2></h2>
+        <span class="status"></span>
+      </header>
+      <dl class="detail-section">
+        <div><dt>Asset ID</dt><dd class="asset-code"></dd></div>
+        <div><dt>Category</dt><dd class="detail-category"></dd></div>
+        <div><dt>Location</dt><dd class="detail-location"></dd></div>
+        <div><dt>Last inspected</dt><dd><time class="detail-inspection"></time></dd></div>
+        <div><dt>Inspection</dt><dd class="inspection-badge"></dd></div>
+      </dl>
       <div class="detail-actions">
         <label>
-          Update Status
+          Update status
           <select id="detail-status">
             <option value="Available">Available</option>
             <option value="In Use">In Use</option>
             <option value="Maintenance">Maintenance</option>
           </select>
         </label>
-        <button type="button" class="delete-button">Delete Device</button>
+        <button type="button" class="delete-button">Delete device</button>
       </div>
-      <p class="detail-note">
-        This panel simulates a detailed equipment record used by internal teams
-        to track device readiness, inspection history, and operational status.
-      </p>
     `;
 
     this.shadowRoot
@@ -94,19 +93,22 @@ export class DeviceDetail extends HTMLElement {
     const status = this.shadowRoot.querySelector(".status");
     const inspection = this._device.inspection;
     const inspectionBadge = this.shadowRoot.querySelector(".inspection-badge");
+    const inspectionDate = this.shadowRoot.querySelector(".detail-inspection");
 
     this.shadowRoot.querySelector("h2").textContent = this._device.name;
     status.textContent = this._device.status;
     status.className = `status ${this._device.status.replace(" ", "-")}`;
+    this.shadowRoot.querySelector(".asset-code").textContent =
+      `MD-${String(this._device.id).padStart(4, "0")}`;
     this.shadowRoot.querySelector(".detail-category").textContent =
       this._device.category;
     this.shadowRoot.querySelector(".detail-location").textContent =
       this._device.location;
-    this.shadowRoot.querySelector(".detail-inspection").textContent =
-      this._device.lastInspected;
-    inspectionBadge.textContent = inspection
-      ? `${inspection.label} · ${inspection.ageDays} days`
-      : "Not evaluated";
+    inspectionDate.textContent = inspection?.ageDays == null ? "Unknown" : this._device.lastInspected;
+    inspectionDate.dateTime = this._device.lastInspected;
+    inspectionBadge.textContent = inspection?.ageDays == null
+      ? inspection?.label || "Not evaluated"
+      : `${inspection.label} · ${inspection.ageDays} days`;
     inspectionBadge.className = `inspection-badge ${inspection?.severity || "unknown"}`;
     this.shadowRoot.querySelector("#detail-status").value = this._device.status;
   }

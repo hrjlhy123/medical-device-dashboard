@@ -2,6 +2,14 @@ import { formatTime } from "../utils/formatDateTime.js";
 
 import activityFeedCss from "./ActivityFeed.css?raw";
 
+const sourceLabels = {
+  app: "App",
+  "detail-panel": "Device details",
+  form: "Add device",
+  "mock-socket": "Simulator",
+  repository: "Inventory",
+};
+
 export class ActivityFeed extends HTMLElement {
   constructor() {
     super();
@@ -39,7 +47,7 @@ export class ActivityFeed extends HTMLElement {
 
     list.prepend(this.createEntryElement(entry));
 
-    const count = this.shadowRoot.querySelector(".panel-header span");
+    const count = this.shadowRoot.querySelector("[data-count]");
     count.textContent = String(this._entries.length);
 
     const allowedIds = new Set(this._entries.map((item) => item.id));
@@ -53,15 +61,12 @@ export class ActivityFeed extends HTMLElement {
   render() {
     this.shadowRoot.innerHTML = /* html */ `
       <style>${activityFeedCss}</style>
-      <section class="activity-panel" aria-label="Live activity">
-        <div class="panel-header">
-          <div>
-            <p class="eyebrow">Operations</p>
-            <h2>Live Activity</h2>
-          </div>
-          <span>${this._entries.length}</span>
-        </div>
-        <ol class="activity-list"></ol>
+      <section class="activity-panel" aria-labelledby="activity-title">
+        <header class="panel-header">
+          <h2 id="activity-title">Recent activity</h2>
+          <span><span data-count>${this._entries.length}</span> shown</span>
+        </header>
+        <ol class="activity-list" role="list"></ol>
       </section>
     `;
 
@@ -79,21 +84,20 @@ export class ActivityFeed extends HTMLElement {
 
   createEntryElement(entry) {
     const item = document.createElement("li");
-    item.className = `activity-item ${entry.type}`;
+    item.className = "activity-item";
     item.dataset.entryId = entry.id;
     item.innerHTML = /* html */ `
-      <div class="activity-dot"></div>
-      <div>
-        <div class="activity-title"></div>
-        <p></p>
-        <span></span>
-      </div>
+      <div class="activity-title"></div>
+      <p></p>
+      <div class="meta"><time></time> · <span></span></div>
     `;
 
     item.querySelector(".activity-title").textContent = entry.title;
     item.querySelector("p").textContent = entry.description;
-    item.querySelector("span").textContent =
-      `${formatTime(entry.timestamp)} · ${entry.source}`;
+    const time = item.querySelector("time");
+    time.dateTime = entry.timestamp;
+    time.textContent = formatTime(entry.timestamp);
+    item.querySelector("span").textContent = sourceLabels[entry.source] || entry.source;
 
     return item;
   }

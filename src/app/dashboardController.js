@@ -234,13 +234,13 @@ export function createDashboardController({
     };
 
     const activity = addActivity({
-      title: "Mock socket update",
+      title: "Simulated status change",
       description: `${updatedDevice.name} changed to ${updatedDevice.status}.`,
       type: "realtime",
       source: socketEvent.source,
     });
     const toast = addToast({
-      title: "Live status update",
+      title: "Equipment status changed",
       message: `${updatedDevice.name} changed to ${updatedDevice.status}.`,
       tone: "realtime",
     });
@@ -328,7 +328,7 @@ export function createDashboardController({
       bindEvents();
       state.connection = {
         lastEventAt: null,
-        message: "Mock socket starting",
+        message: "Starting…",
         status: "connecting",
       };
       renderer.renderAll(state);
@@ -343,7 +343,7 @@ export function createDashboardController({
       unsubscribeSocket = mockSocket.subscribe(applySocketEvent);
       state.connection = {
         lastEventAt: new Date().toISOString(),
-        message: "Mock socket connected",
+        message: "Waiting for the first update",
         status: "online",
       };
       renderer.renderAll(state);
